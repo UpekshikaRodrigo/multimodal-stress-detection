@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block body_class %}main-dashboard-page{% endblock %}
+
+{% block content %}
+<section class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <a href="/" class="sidebar-brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1 class="brand-name">CalmSense</h1>
+          <p class="brand-tagline">Stress Monitoring System</p>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="/main-dashboard" class="nav-item active">
+          <span class="nav-icon">🏠</span>
+          <span>Overview</span>
+        </a>
+        <a href="/face-dashboard" class="nav-item">
+          <span class="nav-icon">🖼️</span>
+          <span>Face Dashboard</span>
+        </a>
+        <a href="/audio-dashboard" class="nav-item">
+          <span class="nav-icon">🎙️</span>
+          <span>Audio Dashboard</span>
+        </a>
+        <a href="/fusion-dashboard" class="nav-item">
+          <span class="nav-icon">🔀</span>
+          <span>Fusion Dashboard</span>
+        </a>
+        <a href="/live-dashboard" class="nav-item">
+          <span class="nav-icon">📷</span>
+          <span>Live Dashboard</span>
+        </a>
+        <a href="/reports" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-card">
+      <span class="sidebar-card-label">System Status</span>
+      <h3>Multimodal modules ready</h3>
+      <p>
+        Separate dashboards are available for face, audio, fusion, and live
+        stress detection workflows.
+      </p>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-topbar">
+      <div>
+        <span class="section-kicker">Main Dashboard</span>
+        <h2 class="page-title">Welcome to CalmSense</h2>
+        <p class="page-subtitle">
+          Select a dashboard to begin stress analysis, view system modules, or review monitoring reports.
+        </p>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="/reports" class="btn btn-secondary">View Reports</a>
+        <a href="/logout" class="btn btn-primary">Logout</a>
+      </div>
+    </header>
+
+    <section class="overview-banner">
+      <div class="overview-banner-content">
+        <span class="banner-label">AI-Powered Monitoring</span>
+        <h3>Professional multimodal stress detection platform</h3>
+        <p>
+          This system supports multiple stress detection methods through image,
+          audio, fusion, and live multimodal prediction dashboards with future-ready
+          report and history tracking.
+        </p>
+
+        <div class="overview-actions">
+          <a href="/face-dashboard" class="btn btn-primary">Start Detection</a>
+          <a href="/reports" class="btn btn-secondary">Open Report Center</a>
+        </div>
+      </div>
+
+      <div class="overview-banner-visual">
+        <img
+          src="{{ url_for('static', filename='images/stress_people.jpg') }}"
+          alt="Main dashboard preview"
+        >
+      </div>
+    </section>
+
+    <section class="quick-stats">
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon">🧠</div>
+        <div>
+          <h3>5</h3>
+          <p>Detection Modes</p>
+        </div>
+      </div>
+
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon">📌</div>
+        <div>
+          <h3>3</h3>
+          <p>Stress Classes</p>
+        </div>
+      </div>
+
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon">📈</div>
+        <div>
+          <h3>24/7</h3>
+          <p>Monitoring Ready</p>
+        </div>
+      </div>
+
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon">🗂️</div>
+        <div>
+          <h3>1</h3>
+          <p>User History Center</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-head-inline">
+        <div>
+          <span class="section-kicker">Prediction Dashboards</span>
+          <h3>Choose a dedicated module</h3>
+        </div>
+      </div>
+
+      <div class="dashboard-card-grid">
+        <a href="/face-dashboard" class="module-dashboard-card">
+          <div class="module-card-image">
+            <img src="{{ url_for('static', filename='images/module-face.png') }}" alt="Face dashboard">
+          </div>
+          <div class="module-card-body">
+            <div class="module-card-top">
+              <span class="module-badge">Image Mode</span>
+              <h4>Face Image Dashboard</h4>
+            </div>
+            <p>
+              Upload a face image and analyze stress through facial expression features.
+            </p>
+            <span class="module-link">Open dashboard →</span>
+          </div>
+        </a>
+
+        <a href="/audio-dashboard" class="module-dashboard-card">
+          <div class="module-card-image">
+            <img src="{{ url_for('static', filename='images/module-audio.png') }}" alt="Audio dashboard">
+          </div>
+          <div class="module-card-body">
+            <div class="module-card-top">
+              <span class="module-badge">Speech Mode</span>
+              <h4>Audio Dashboard</h4>
+            </div>
+            <p>
+              Upload speech audio and detect stress patterns from the voice signal.
+            </p>
+            <span class="module-link">Open dashboard →</span>
+          </div>
+        </a>
+
+        <a href="/fusion-dashboard" class="module-dashboard-card">
+          <div class="module-card-image">
+            <img src="{{ url_for('static', filename='images/module-fusion.png') }}" alt="Fusion dashboard">
+          </div>
+          <div class="module-card-body">
+            <div class="module-card-top">
+              <span class="module-badge">Multimodal Mode</span>
+              <h4>Fusion Dashboard</h4>
+            </div>
+            <p>
+              Combine face image and audio file inputs for stronger stress prediction.
+            </p>
+            <span class="module-link">Open dashboard →</span>
+          </div>
+        </a>
+
+        <a href="/live-dashboard" class="module-dashboard-card">
+          <div class="module-card-image">
+            <img src="{{ url_for('static', filename='images/module-live.png') }}" alt="Live dashboard">
+          </div>
+          <div class="module-card-body">
+            <div class="module-card-top">
+              <span class="module-badge">Real-Time Mode</span>
+              <h4>Live Dashboard</h4>
+            </div>
+            <p>
+              Run webcam, microphone, or live fusion-based prediction in real time.
+            </p>
+            <span class="module-link">Open dashboard →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="dashboard-lower-grid">
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Available Functions</span>
+            <h3>System capabilities</h3>
+          </div>
+        </div>
+
+        <div class="feature-list-grid">
+          <div class="mini-feature-card">
+            <span class="mini-feature-icon">🖼️</span>
+            <div>
+              <h4>Face Upload</h4>
+              <p>Predict stress from facial image inputs.</p>
+            </div>
+          </div>
+
+          <div class="mini-feature-card">
+            <span class="mini-feature-icon">🎙️</span>
+            <div>
+              <h4>Audio Upload</h4>
+              <p>Predict stress from speech audio files.</p>
+            </div>
+          </div>
+
+          <div class="mini-feature-card">
+            <span class="mini-feature-icon">🔗</span>
+            <div>
+              <h4>Face + Audio Upload</h4>
+              <p>Use multimodal file-based fusion prediction.</p>
+            </div>
+          </div>
+
+          <div class="mini-feature-card">
+            <span class="mini-feature-icon">📷</span>
+            <div>
+              <h4>Live Camera</h4>
+              <p>Capture webcam frames for stress analysis.</p>
+            </div>
+          </div>
+
+          <div class="mini-feature-card">
+            <span class="mini-feature-icon">🎤</span>
+            <div>
+              <h4>Live Microphone</h4>
+              <p>Record live voice for real-time prediction.</p>
+            </div>
+          </div>
+
+          <div class="mini-feature-card">
+            <span class="mini-feature-icon">🧠</span>
+            <div>
+              <h4>Live Fusion</h4>
+              <p>Analyze camera and microphone together.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Monitoring Summary</span>
+            <h3>User reporting center</h3>
+          </div>
+        </div>
+
+        <div class="report-preview-card">
+          <div class="report-preview-top">
+            <span class="report-dot high"></span>
+            <span>Latest trend preview</span>
+          </div>
+
+          <div class="report-metrics">
+            <div class="metric-box">
+              <h4>High</h4>
+              <p>01 Mar • 10:00 AM</p>
+            </div>
+            <div class="metric-box">
+              <h4>Medium</h4>
+              <p>01 Mar • 04:00 PM</p>
+            </div>
+            <div class="metric-box">
+              <h4>Low</h4>
+              <p>04 Mar • 08:00 PM</p>
+            </div>
+          </div>
+
+          <p class="report-note">
+            After login and prediction history are connected to the database,
+            this section will show the user’s recent stress records and trend path.
+          </p>
+
+          <a href="/reports" class="btn btn-secondary">Go to Reports</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+{% endblock %}

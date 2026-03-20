@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+
+{% block body_class %}live-dashboard-page compact-dashboard-page{% endblock %}
+
+{% block content %}
+<section class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <a href="/" class="sidebar-brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1 class="brand-name">CalmSense</h1>
+          <p class="brand-tagline">Stress Monitoring System</p>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="/main-dashboard" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span>Overview</span>
+        </a>
+        <a href="/face-dashboard" class="nav-item">
+          <span class="nav-icon">🖼️</span>
+          <span>Face Dashboard</span>
+        </a>
+        <a href="/audio-dashboard" class="nav-item">
+          <span class="nav-icon">🎙️</span>
+          <span>Audio Dashboard</span>
+        </a>
+        <a href="/fusion-dashboard" class="nav-item">
+          <span class="nav-icon">🔀</span>
+          <span>Fusion Dashboard</span>
+        </a>
+        <a href="/live-dashboard" class="nav-item active">
+          <span class="nav-icon">📷</span>
+          <span>Live Dashboard</span>
+        </a>
+        <a href="/reports" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-card">
+      <span class="sidebar-card-label">Module Status</span>
+      <h3>Live detection ready</h3>
+      <p>Use webcam, microphone, or live fusion monitoring to estimate stress in real time.</p>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-topbar compact-topbar">
+      <div>
+        <span class="section-kicker">Real-Time Prediction</span>
+        <h2 class="page-title">Live Stress Detection Dashboard</h2>
+        <p class="page-subtitle">
+          Run live camera, microphone, or fusion monitoring and view the current stress result instantly.
+        </p>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="/main-dashboard" class="btn btn-secondary">Back</a>
+        <a href="/logout" class="btn btn-primary">Logout</a>
+      </div>
+    </header>
+
+    <section class="compact-module-hero">
+      <div class="compact-module-hero-copy">
+        <span class="banner-label">Live Monitoring Module</span>
+        <h3>Run real-time face, audio, or fusion stress monitoring</h3>
+        <p>
+          Use webcam and microphone input to monitor stress in real time through camera-only,
+          microphone-only, or combined fusion mode.
+        </p>
+
+        <div class="compact-module-tags">
+          <span class="soft-tag">Live Camera</span>
+          <span class="soft-tag">Live Microphone</span>
+          <span class="soft-tag">Live Fusion</span>
+          <span class="soft-tag">Real-Time Analysis</span>
+        </div>
+      </div>
+
+      <div class="compact-module-hero-visual">
+        <img
+          src="{{ url_for('static', filename='images/module-live.png') }}"
+          alt="Live dashboard preview"
+        >
+      </div>
+    </section>
+
+    <section class="live-top-grid compact-live-top-grid">
+      <div class="panel-card live-left-panel compact-panel">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Live Input</span>
+            <h3>Webcam stream and controls</h3>
+          </div>
+        </div>
+
+        <div class="live-video-wrap compact-live-video-wrap">
+          <video id="liveVideo" class="live-video" autoplay muted playsinline></video>
+          <div class="live-video-placeholder" id="liveVideoPlaceholder">
+            Webcam preview will appear here after live monitoring starts
+          </div>
+        </div>
+
+        <div class="live-stream-status compact-stream-status">
+          <span class="stream-dot" id="streamDot"></span>
+          <strong id="streamStatusText">Stream stopped</strong>
+        </div>
+
+        <form class="live-mode-form compact-live-mode-form" id="liveModeForm">
+          <label class="live-mode-card compact-live-mode-card">
+            <input type="radio" name="liveMode" value="face" checked>
+            <div>
+              <h4>Live Camera Only</h4>
+              <p>Face-based stress detection.</p>
+            </div>
+          </label>
+
+          <label class="live-mode-card compact-live-mode-card">
+            <input type="radio" name="liveMode" value="audio">
+            <div>
+              <h4>Live Microphone Only</h4>
+              <p>Speech-based stress detection.</p>
+            </div>
+          </label>
+
+          <label class="live-mode-card compact-live-mode-card">
+            <input type="radio" name="liveMode" value="both">
+            <div>
+              <h4>Live Fusion Mode</h4>
+              <p>Combined webcam + microphone prediction.</p>
+            </div>
+          </label>
+        </form>
+
+        <div class="live-control-buttons compact-actions">
+          <button type="button" class="btn btn-primary" id="btnLiveStartNew">Start Live Monitoring</button>
+          <button type="button" class="btn btn-secondary" id="btnLiveStopNew">Stop Live Monitoring</button>
+        </div>
+      </div>
+
+      <div class="panel-card live-right-panel compact-panel">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Current Live Result</span>
+            <h3>Real-time stress summary</h3>
+          </div>
+        </div>
+
+        <div class="result-state-card compact-result-card">
+          <div class="result-badge neutral" id="liveFusionResultBadge">Waiting for live result</div>
+
+          <h4 class="result-title" id="liveFusionPredLabel">No live prediction yet</h4>
+          <p class="result-subtext" id="liveFusionPredText">
+            Start live monitoring to view the current stress level and probability values.
+          </p>
+
+          <div class="confidence-wrap compact-confidence-wrap">
+            <div class="confidence-top">
+              <span>Current Confidence</span>
+              <strong id="liveFusionConfValue">0%</strong>
+            </div>
+            <div class="confidence-bar">
+              <div class="confidence-fill" id="liveFusionConfBar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="probability-list compact-probability-list">
+            <div class="prob-item">
+              <div class="prob-row">
+                <span>Low Stress</span>
+                <strong id="liveFusionProbLow">0%</strong>
+              </div>
+              <div class="prob-bar">
+                <div id="liveFusionProbLowBar" class="prob-fill low" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-row">
+                <span>Medium Stress</span>
+                <strong id="liveFusionProbMed">0%</strong>
+              </div>
+              <div class="prob-bar">
+                <div id="liveFusionProbMedBar" class="prob-fill med" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-row">
+                <span>High Stress</span>
+                <strong id="liveFusionProbHigh">0%</strong>
+              </div>
+              <div class="prob-bar">
+                <div id="liveFusionProbHighBar" class="prob-fill high" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-tips-card compact-tips-card">
+            <h5>Live Interpretation</h5>
+            <p id="liveFusionTipsText">
+              During live mode, the result shown here updates continuously based on the selected monitoring mode.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detect-grid compact-detect-grid compact-live-lower-grid">
+      <div class="panel-card result-panel compact-panel compact-mini-result">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Face Stream Result</span>
+            <h3>Live camera output</h3>
+          </div>
+        </div>
+
+        <div class="result-state-card compact-result-card">
+          <div class="result-badge neutral" id="liveFaceResultBadge">Waiting for live input</div>
+          <h4 class="result-title" id="liveFacePredLabel">No live face prediction yet</h4>
+          <p class="result-subtext" id="liveFacePredText">
+            Face-based result appears here.
+          </p>
+
+          <div class="confidence-wrap compact-confidence-wrap">
+            <div class="confidence-top">
+              <span>Face Confidence</span>
+              <strong id="liveFaceConfValue">0%</strong>
+            </div>
+            <div class="confidence-bar">
+              <div class="confidence-fill" id="liveFaceConfBar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card result-panel compact-panel compact-mini-result">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Audio Stream Result</span>
+            <h3>Live microphone output</h3>
+          </div>
+        </div>
+
+        <div class="result-state-card compact-result-card">
+          <div class="result-badge neutral" id="liveAudioResultBadge">Waiting for live input</div>
+          <h4 class="result-title" id="liveAudioPredLabel">No live audio prediction yet</h4>
+          <p class="result-subtext" id="liveAudioPredText">
+            Audio-based result appears here.
+          </p>
+
+          <div class="confidence-wrap compact-confidence-wrap">
+            <div class="confidence-top">
+              <span>Audio Confidence</span>
+              <strong id="liveAudioConfValue">0%</strong>
+            </div>
+            <div class="confidence-bar">
+              <div class="confidence-fill" id="liveAudioConfBar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+{% endblock %}

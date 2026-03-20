@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+
+{% block body_class %}register-page{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-layout">
+
+    <div class="auth-showcase">
+      <div class="auth-showcase-overlay"></div>
+
+      <div class="auth-brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1 class="brand-name">CalmSense</h1>
+          <p class="brand-tagline">Multimodal Stress Detection and Monitoring System</p>
+        </div>
+      </div>
+
+      <div class="auth-copy">
+        <span class="section-kicker">Create Account</span>
+        <h2>Join the platform and start monitoring stress patterns</h2>
+        <p>
+          Register to access multimodal prediction dashboards, live detection,
+          personal history tracking, and long-term stress monitoring reports.
+        </p>
+      </div>
+
+      <div class="auth-feature-list">
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">🧠</span>
+          <div>
+            <h3>Multimodal Intelligence</h3>
+            <p>Analyze stress using facial expressions, speech, and fusion inputs.</p>
+          </div>
+        </div>
+
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">🕒</span>
+          <div>
+            <h3>Track Over Time</h3>
+            <p>Save every prediction with date, time, mode, and stress result.</p>
+          </div>
+        </div>
+
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">📈</span>
+          <div>
+            <h3>Personal Reports</h3>
+            <p>Review stress trends and monitoring progress through dashboard reports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <span class="section-kicker">User Registration</span>
+          <h2>Create account</h2>
+          <p>Complete the form below to register and access the CalmSense platform.</p>
+        </div>
+
+        {% if error and not field_error %}
+        <div class="auth-error">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <form class="auth-form" method="POST" action="/register" id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input
+              type="text"
+              id="full_name"
+              name="full_name"
+              placeholder="Enter your full name"
+              required
+              value="{{ request.form.get('full_name', '') if request.method == 'POST' else '' }}"
+            >
+            <small class="field-error" id="fullNameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+              value="{{ request.form.get('email', '') if request.method == 'POST' else '' }}"
+            >
+            <small class="field-error" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Choose a username"
+              required
+              value="{{ request.form.get('username', '') if request.method == 'POST' else '' }}"
+            >
+            <small class="field-error" id="usernameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                required
+                minlength="6"
+              >
+              <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                👁
+              </button>
+            </div>
+            <small class="field-hint">Add at least 6 characters.</small>
+            <small class="field-error" id="passwordError">
+              {% if error and field_error and "6 characters" in error %}
+                {{ error }}
+              {% endif %}
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Re-enter your password"
+                required
+              >
+              <button type="button" class="password-toggle" id="toggleConfirmPassword" aria-label="Show confirm password">
+                👁
+              </button>
+            </div>
+            <small class="field-error" id="confirmPasswordError">
+              {% if error and field_error and "match" in error %}
+                {{ error }}
+              {% endif %}
+            </small>
+          </div>
+
+          <label class="remember-wrap">
+            <input type="checkbox" name="terms" required>
+            <span>I agree to the system terms and account usage policy</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary auth-submit">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-divider">
+          <span>or</span>
+        </div>
+
+        <div class="auth-bottom">
+          <p>Already have an account?</p>
+          <a href="/login" class="btn btn-secondary">Login Now</a>
+        </div>
+
+        <div class="auth-note">
+          <p>
+            Registered users can access separate prediction dashboards and maintain
+            a personal prediction history for face, audio, fusion, and live modes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const registerForm = document.getElementById("registerForm");
+
+  const fullNameInput = document.getElementById("full_name");
+  const emailInput = document.getElementById("email");
+  const usernameInput = document.getElementById("username");
+  const passwordInput = document.getElementById("password");
+  const confirmPasswordInput = document.getElementById("confirm_password");
+
+  const fullNameError = document.getElementById("fullNameError");
+  const emailError = document.getElementById("emailError");
+  const usernameError = document.getElementById("usernameError");
+  const passwordError = document.getElementById("passwordError");
+  const confirmPasswordError = document.getElementById("confirmPasswordError");
+
+  const togglePassword = document.getElementById("togglePassword");
+  const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+
+  function setFieldError(input, errorEl, message) {
+    input.classList.add("input-error");
+    errorEl.textContent = message;
+  }
+
+  function clearFieldError(input, errorEl) {
+    input.classList.remove("input-error");
+    errorEl.textContent = "";
+  }
+
+  function validateFullName() {
+    if (!fullNameInput.value.trim()) {
+      setFieldError(fullNameInput, fullNameError, "Please enter your full name.");
+      return false;
+    }
+    clearFieldError(fullNameInput, fullNameError);
+    return true;
+  }
+
+  function validateEmail() {
+    const value = emailInput.value.trim();
+    if (!value) {
+      setFieldError(emailInput, emailError, "Please enter your email address.");
+      return false;
+    }
+    clearFieldError(emailInput, emailError);
+    return true;
+  }
+
+  function validateUsername() {
+    const value = usernameInput.value.trim();
+    if (!value) {
+      setFieldError(usernameInput, usernameError, "Please choose a username.");
+      return false;
+    }
+    clearFieldError(usernameInput, usernameError);
+    return true;
+  }
+
+  function validatePassword() {
+    const value = passwordInput.value;
+
+    if (!value) {
+      setFieldError(passwordInput, passwordError, "Please enter a password.");
+      return false;
+    }
+
+    if (value.length < 6) {
+      setFieldError(passwordInput, passwordError, "Password must be at least 6 characters.");
+      return false;
+    }
+
+    clearFieldError(passwordInput, passwordError);
+    return true;
+  }
+
+  function validateConfirmPassword() {
+    const value = confirmPasswordInput.value;
+
+    if (!value) {
+      setFieldError(confirmPasswordInput, confirmPasswordError, "Please re-enter your password.");
+      return false;
+    }
+
+    if (value !== passwordInput.value) {
+      setFieldError(confirmPasswordInput, confirmPasswordError, "Passwords do not match.");
+      return false;
+    }
+
+    clearFieldError(confirmPasswordInput, confirmPasswordError);
+    return true;
+  }
+
+  fullNameInput.addEventListener("input", validateFullName);
+  emailInput.addEventListener("input", validateEmail);
+  usernameInput.addEventListener("input", validateUsername);
+
+  passwordInput.addEventListener("input", () => {
+    validatePassword();
+    if (confirmPasswordInput.value) validateConfirmPassword();
+  });
+
+  confirmPasswordInput.addEventListener("input", validateConfirmPassword);
+
+  togglePassword.addEventListener("click", () => {
+    const isPassword = passwordInput.type === "password";
+    passwordInput.type = isPassword ? "text" : "password";
+    togglePassword.textContent = isPassword ? "🙈" : "👁";
+    togglePassword.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+  });
+
+  toggleConfirmPassword.addEventListener("click", () => {
+    const isPassword = confirmPasswordInput.type === "password";
+    confirmPasswordInput.type = isPassword ? "text" : "password";
+    toggleConfirmPassword.textContent = isPassword ? "🙈" : "👁";
+    toggleConfirmPassword.setAttribute("aria-label", isPassword ? "Hide confirm password" : "Show confirm password");
+  });
+
+  registerForm.addEventListener("submit", (e) => {
+    const ok1 = validateFullName();
+    const ok2 = validateEmail();
+    const ok3 = validateUsername();
+    const ok4 = validatePassword();
+    const ok5 = validateConfirmPassword();
+
+    if (!(ok1 && ok2 && ok3 && ok4 && ok5)) {
+      e.preventDefault();
+    }
+  });
+</script>
+{% endblock %}

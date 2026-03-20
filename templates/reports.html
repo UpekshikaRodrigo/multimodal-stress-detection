@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+
+{% block body_class %}reports-page{% endblock %}
+
+{% block content %}
+<section class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <a href="/" class="sidebar-brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1 class="brand-name">CalmSense</h1>
+          <p class="brand-tagline">Stress Monitoring System</p>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="/main-dashboard" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span>Overview</span>
+        </a>
+        <a href="/face-dashboard" class="nav-item">
+          <span class="nav-icon">🖼️</span>
+          <span>Face Dashboard</span>
+        </a>
+        <a href="/audio-dashboard" class="nav-item">
+          <span class="nav-icon">🎙️</span>
+          <span>Audio Dashboard</span>
+        </a>
+        <a href="/fusion-dashboard" class="nav-item">
+          <span class="nav-icon">🔀</span>
+          <span>Fusion Dashboard</span>
+        </a>
+        <a href="/live-dashboard" class="nav-item">
+          <span class="nav-icon">📷</span>
+          <span>Live Dashboard</span>
+        </a>
+        <a href="/reports" class="nav-item active">
+          <span class="nav-icon">📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-card">
+      <span class="sidebar-card-label">Report Center</span>
+      <h3>User monitoring history</h3>
+      <p>
+        This page shows user-based stress prediction history, time trends,
+        recent sessions, and monitoring summaries.
+      </p>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-topbar">
+      <div>
+        <span class="section-kicker">User Reporting</span>
+        <h2 class="page-title">Stress History & Monitoring Reports</h2>
+        <p class="page-subtitle">
+          Review past prediction results, session times, stress trends, and overall monitoring summaries for each user.
+        </p>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="/main-dashboard" class="btn btn-secondary">Back to Overview</a>
+        <a href="/logout" class="btn btn-primary">Logout</a>
+      </div>
+    </header>
+
+    <section class="module-hero-card">
+      <div class="module-hero-copy">
+        <span class="banner-label">Report Dashboard</span>
+        <h3>Track stress level changes across sessions</h3>
+        <p>
+          This report page is where your supervisor’s requested user history will appear.
+          Each prediction can be stored with user, date, time, mode, confidence, and stress result.
+        </p>
+
+        <div class="module-hero-tags">
+          <span class="soft-tag">User History</span>
+          <span class="soft-tag">Time-Based Tracking</span>
+          <span class="soft-tag">Session Reports</span>
+          <span class="soft-tag">Trend Monitoring</span>
+        </div>
+      </div>
+
+      <div class="module-hero-visual">
+        <img
+          src="{{ url_for('static', filename='images/hero-report.jpg') }}"
+          alt="Reports dashboard preview"
+        >
+      </div>
+    </section>
+
+    <section class="quick-stats">
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon">🗂️</div>
+        <div>
+          <h3>{{ stats.total_sessions or 0 }}</h3>
+          <p>Total Sessions</p>
+        </div>
+      </div>
+
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon">🟢</div>
+        <div>
+          <h3>{{ stats.low_count or 0 }}</h3>
+          <p>Low Stress Results</p>
+        </div>
+      </div>
+
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon">🟠</div>
+        <div>
+          <h3>{{ stats.medium_count or 0 }}</h3>
+          <p>Medium Stress Results</p>
+        </div>
+      </div>
+
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon">🔴</div>
+        <div>
+          <h3>{{ stats.high_count or 0 }}</h3>
+          <p>High Stress Results</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-lower-grid reports-top-grid">
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">User Summary</span>
+            <h3>Latest user profile overview</h3>
+          </div>
+        </div>
+
+        <div class="user-summary-card">
+          <div class="user-avatar">
+            {{ user.username[:2]|upper if user and user.username else "UA" }}
+          </div>
+          <div class="user-summary-content">
+            <h4>{{ user.username }}</h4>
+            <p>{{ user.email }}</p>
+
+            <div class="user-summary-meta">
+              <span class="summary-chip">Logged In User</span>
+              <span class="summary-chip">Monitoring Enabled</span>
+              <span class="summary-chip">History Connected</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-tips-card">
+          <h5>Supervisor requirement note</h5>
+          <p>
+            This section now supports user-based prediction history using login and database records.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Trend Summary</span>
+            <h3>Recent stress direction</h3>
+          </div>
+        </div>
+
+        {% if predictions and predictions|length >= 3 %}
+        <div class="trend-summary-stack">
+          <div class="trend-summary-item {{ predictions[2].stress_level }}">
+            <span>{{ predictions[2].created_at }}</span>
+            <strong>{{ predictions[2].stress_level|capitalize }}</strong>
+          </div>
+
+          <div class="trend-summary-arrow">↓</div>
+
+          <div class="trend-summary-item {{ predictions[1].stress_level }}">
+            <span>{{ predictions[1].created_at }}</span>
+            <strong>{{ predictions[1].stress_level|capitalize }}</strong>
+          </div>
+
+          <div class="trend-summary-arrow">↓</div>
+
+          <div class="trend-summary-item {{ predictions[0].stress_level }}">
+            <span>{{ predictions[0].created_at }}</span>
+            <strong>{{ predictions[0].stress_level|capitalize }}</strong>
+          </div>
+        </div>
+        {% else %}
+        <div class="result-tips-card">
+          <h5>Not enough records yet</h5>
+          <p>
+            Complete at least three predictions to show a recent stress direction trend.
+          </p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="panel-card report-chart-panel">
+      <div class="panel-head">
+        <div>
+          <span class="section-kicker">Stress Trend Chart</span>
+          <h3>Visual monitoring timeline</h3>
+        </div>
+      </div>
+
+      <div class="mock-chart-wrap">
+        <div class="mock-chart-y">
+          <span>High</span>
+          <span>Medium</span>
+          <span>Low</span>
+        </div>
+
+        <div class="mock-chart-main">
+          <div class="mock-line-chart">
+            <div class="mock-line-segment seg-1"></div>
+            <div class="mock-line-segment seg-2"></div>
+
+            <div class="mock-point high p1">
+              <span class="point-label">Past</span>
+            </div>
+            <div class="mock-point medium p2">
+              <span class="point-label">Recent</span>
+            </div>
+            <div class="mock-point low p3">
+              <span class="point-label">Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="chart-note">
+        This visual is currently a UI placeholder. Later, this can be connected to real database values and rendered dynamically.
+      </p>
+    </section>
+
+    <section class="panel-card">
+      <div class="panel-head">
+        <div>
+          <span class="section-kicker">Session History</span>
+          <h3>Prediction log table</h3>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Mode</th>
+              <th>Prediction</th>
+              <th>Confidence</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if predictions %}
+              {% for row in predictions %}
+              <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ row.created_at[:10] }}</td>
+                <td>{{ row.created_at[11:16] }}</td>
+                <td>{{ row.mode }}</td>
+                <td>{{ row.stress_level|capitalize }}</td>
+                <td>{{ (row.confidence * 100)|round(0) }}%</td>
+                <td>
+                  <span class="table-pill {{ row.stress_level }}">
+                    {{ row.stress_level|capitalize }}
+                  </span>
+                </td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="7" style="text-align:center; padding:30px;">
+                  No prediction records yet
+                </td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dashboard-lower-grid">
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Insights</span>
+            <h3>Report interpretation</h3>
+          </div>
+        </div>
+
+        <div class="instruction-list">
+          <div class="instruction-item">
+            <span class="instruction-no">01</span>
+            <div>
+              <h4>Track progress</h4>
+              <p>Compare multiple sessions to identify whether the user’s stress level is improving or worsening over time.</p>
+            </div>
+          </div>
+
+          <div class="instruction-item">
+            <span class="instruction-no">02</span>
+            <div>
+              <h4>Review mode usage</h4>
+              <p>See whether face, audio, fusion, or live monitoring is most frequently used by each user.</p>
+            </div>
+          </div>
+
+          <div class="instruction-item">
+            <span class="instruction-no">03</span>
+            <div>
+              <h4>Observe consistency</h4>
+              <p>Repeated high stress across multiple dates may indicate a stronger concern than a single isolated result.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Future Database Connection</span>
+            <h3>What this page will later show</h3>
+          </div>
+        </div>
+
+        <div class="quality-grid">
+          <div class="quality-card success">
+            <h4>Will store</h4>
+            <ul>
+              <li>User ID / Username</li>
+              <li>Date and time of prediction</li>
+              <li>Prediction mode used</li>
+              <li>Predicted stress level</li>
+              <li>Confidence score</li>
+            </ul>
+          </div>
+
+          <div class="quality-card danger">
+            <h4>Not yet connected</h4>
+            <ul>
+              <li>Dynamic chart rendering</li>
+              <li>PDF export logic</li>
+              <li>Advanced trend analytics</li>
+              <li>Comparative user summaries</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+{% endblock %}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CalmSense • Stress Information</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page">
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">CalmSense</span>
+      <span class="brand-sub">Multimodal Stress Screening</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost" href="#learn">Learn</a>
+      <a class="btn btn-primary" href="/dashboard">Start Screening</a>
+    </div>
+  </div>
+</header>
+
+<main class="landing">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="pill">Stress Awareness • Calm Tips • Research Demo</span>
+        <h1>Understand Stress,<br/>Then Check It</h1>
+        <p class="lead">
+          Stress is the body’s response to pressure. This project estimates stress level using facial cues and voice cues.
+          It is designed for research demonstration and educational purposes.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/dashboard">Start Screening</a>
+          <a class="btn btn-ghost" href="#tips">Calming Tips</a>
+        </div>
+
+        <div class="mini-cards">
+          <div class="mini-card">
+            <div class="mini-title">Stress Levels</div>
+            <div class="mini-text">Low • Medium • High • Unknown</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">Inputs</div>
+            <div class="mini-text">Face / Audio / Live webcam + mic</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">Privacy</div>
+            <div class="mini-text">Runs locally on your machine</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-imgcard">
+        <img src="/static/stress_people.jpg" alt="People feeling stressed">
+        <div class="imgcap">Stress can affect sleep, focus, and wellbeing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="container section" id="learn">
+    <div class="section-head">
+      <h2>What is Stress?</h2>
+      <p>
+        Stress happens when we feel pressure. Some stress is normal, but long-term stress can impact mental and physical health.
+        This system estimates likely stress level from observable cues in face and voice.
+      </p>
+    </div>
+
+    <div class="edu-hero">
+      <div class="edu-copy">
+        <div class="chips">
+          <span class="chip">🟢 Low • Calm</span>
+          <span class="chip">🟡 Medium • Moderate pressure</span>
+          <span class="chip">🔴 High • Elevated stress</span>
+        </div>
+
+        <div class="edu-grid">
+          <div class="edu-card">
+            <div class="edu-title">Common Causes</div>
+            <ul class="edu-list">
+              <li>Academic workload</li>
+              <li>Work deadlines</li>
+              <li>Lack of sleep</li>
+              <li>Personal / financial concerns</li>
+            </ul>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-title">Common Signs</div>
+            <ul class="edu-list">
+              <li>Tiredness and low energy</li>
+              <li>Difficulty focusing</li>
+              <li>Irritability</li>
+              <li>Tension / fast breathing</li>
+            </ul>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-title">Important Notice</div>
+            <p class="edu-text">
+              This is a research demo and <b>not</b> a medical diagnosis.
+              If you feel unwell, please talk to a trusted person or a professional.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-image">
+        <img src="/static/calm_music.jpg" alt="Calming activities">
+        <div class="edu-caption">Calming activities: music, breathing, short breaks.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="container section" id="tips">
+    <div class="section-head">
+      <h2>Simple Calming Tips</h2>
+      <p>These are small actions you can try when you feel stressed.</p>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🌬️</div>
+        <div class="tip-title">Slow Breathing</div>
+        <div class="tip-text">Inhale 4 seconds • exhale 6 seconds • repeat 1 minute.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎵</div>
+        <div class="tip-title">Calm Music</div>
+        <div class="tip-text">Listen to calm music for 2–5 minutes to reset focus.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🚶</div>
+        <div class="tip-title">Short Walk</div>
+        <div class="tip-text">Move your body for 3–5 minutes to reduce tension.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💧</div>
+        <div class="tip-title">Hydration</div>
+        <div class="tip-text">Drink water, reduce caffeine, and rest your eyes.</div>
+      </div>
+    </div>
+
+    <div class="center-cta">
+      <a class="btn btn-primary" href="/dashboard">Go to Detection Dashboard</a>
+      <div class="muted small-note">Upload files or use live webcam + mic.</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-mark small">CalmSense</div>
+        <div class="muted">Final Year Project • Multimodal Stress Screening</div>
+      </div>
+      <div class="muted">© 2026</div>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

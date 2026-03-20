@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block body_class %}face-dashboard-page compact-dashboard-page{% endblock %}
+
+{% block content %}
+<section class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <a href="/" class="sidebar-brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1 class="brand-name">CalmSense</h1>
+          <p class="brand-tagline">Stress Monitoring System</p>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="/main-dashboard" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span>Overview</span>
+        </a>
+        <a href="/face-dashboard" class="nav-item active">
+          <span class="nav-icon">🖼️</span>
+          <span>Face Dashboard</span>
+        </a>
+        <a href="/audio-dashboard" class="nav-item">
+          <span class="nav-icon">🎙️</span>
+          <span>Audio Dashboard</span>
+        </a>
+        <a href="/fusion-dashboard" class="nav-item">
+          <span class="nav-icon">🔀</span>
+          <span>Fusion Dashboard</span>
+        </a>
+        <a href="/live-dashboard" class="nav-item">
+          <span class="nav-icon">📷</span>
+          <span>Live Dashboard</span>
+        </a>
+        <a href="/reports" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-card">
+      <span class="sidebar-card-label">Module Status</span>
+      <h3>Face image detection ready</h3>
+      <p>Upload one clear frontal face image to predict low, medium, or high stress.</p>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-topbar compact-topbar">
+      <div>
+        <span class="section-kicker">Image-Based Prediction</span>
+        <h2 class="page-title">Face Stress Detection Dashboard</h2>
+        <p class="page-subtitle">
+          Upload a clear facial image and view the predicted stress level with confidence scores.
+        </p>
+      </div>
+      <section class="compact-module-hero">
+  <div class="compact-module-hero-copy">
+    <span class="banner-label">Face Analysis Module</span>
+    <h3>Upload a clear face image for stress prediction</h3>
+    <p>
+      Use a well-lit frontal image with one clearly visible human face for better prediction quality.
+    </p>
+
+    <div class="compact-module-tags">
+      <span class="soft-tag">Single Face</span>
+      <span class="soft-tag">Good Lighting</span>
+      <span class="soft-tag">Frontal Pose</span>
+      <span class="soft-tag">Clear Expression</span>
+    </div>
+  </div>
+
+  <div class="compact-module-hero-visual">
+    <img
+      src="{{ url_for('static', filename='images/module-face.png') }}"
+      alt="Face dashboard preview"
+    >
+  </div>
+</section>
+
+      <div class="topbar-actions">
+        <a href="/main-dashboard" class="btn btn-secondary">Back</a>
+        <a href="/reports" class="btn btn-primary">Reports</a>
+      </div>
+    </header>
+
+    <section class="detect-grid compact-detect-grid">
+      <div class="panel-card detect-panel compact-panel">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Upload Area</span>
+            <h3>Face image input</h3>
+          </div>
+        </div>
+
+        <form id="faceUploadForm" class="detect-form compact-form" enctype="multipart/form-data">
+          <label for="face_file" class="upload-dropzone compact-dropzone" id="faceDropzone">
+            <input
+              type="file"
+              id="face_file"
+              name="face"
+              accept="image/*"
+              hidden
+            >
+
+            <div class="upload-dropzone-inner compact-dropzone-inner">
+              <div class="upload-icon">🖼️</div>
+              <h4>Choose a face image</h4>
+              <p>Upload a JPG, JPEG, or PNG file.</p>
+            </div>
+          </label>
+
+          <div class="file-meta" id="faceFileMeta">
+            <span>No file selected</span>
+          </div>
+
+          <div class="preview-card compact-preview-card">
+            <div class="preview-card-head">
+              <span>Image Preview</span>
+            </div>
+            <div class="preview-box compact-preview-box">
+              <img id="facePreviewImage" alt="Face preview" style="display:none;">
+              <div id="facePreviewPlaceholder" class="preview-placeholder">
+                Preview appears here
+              </div>
+            </div>
+          </div>
+
+          <div class="detect-actions compact-actions">
+            <button type="submit" class="btn btn-primary">Run Prediction</button>
+            <button type="button" class="btn btn-secondary" id="clearFaceBtn">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel-card result-panel compact-panel">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Prediction Result</span>
+            <h3>Stress output</h3>
+          </div>
+        </div>
+
+        <div class="result-state-card compact-result-card" id="faceResultCard">
+          <div class="result-badge neutral" id="faceResultBadge">Waiting for prediction</div>
+
+          <h4 class="result-title" id="facePredLabel">No prediction yet</h4>
+          <p class="result-subtext" id="facePredText">
+            Upload a valid face image and run prediction.
+          </p>
+
+          <div class="confidence-wrap compact-confidence-wrap">
+            <div class="confidence-top">
+              <span>Prediction Confidence</span>
+              <strong id="faceConfValue">0%</strong>
+            </div>
+            <div class="confidence-bar">
+              <div class="confidence-fill" id="faceConfBar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="probability-list compact-probability-list">
+            <div class="prob-item">
+              <div class="prob-row">
+                <span>Low Stress</span>
+                <strong id="faceProbLow">0%</strong>
+              </div>
+              <div class="prob-bar">
+                <div id="faceProbLowBar" class="prob-fill low" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-row">
+                <span>Medium Stress</span>
+                <strong id="faceProbMed">0%</strong>
+              </div>
+              <div class="prob-bar">
+                <div id="faceProbMedBar" class="prob-fill med" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-row">
+                <span>High Stress</span>
+                <strong id="faceProbHigh">0%</strong>
+              </div>
+              <div class="prob-bar">
+                <div id="faceProbHighBar" class="prob-fill high" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-tips-card compact-tips-card" id="faceTipsCard">
+            <h5>Guidance</h5>
+            <p id="faceTipsText">
+              Result guidance will appear here after prediction.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+{% endblock %}

@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block body_class %}login-page{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-layout">
+
+    <div class="auth-showcase">
+      <div class="auth-showcase-overlay"></div>
+
+      <div class="auth-brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1 class="brand-name">CalmSense</h1>
+          <p class="brand-tagline">Multimodal Stress Detection and Monitoring System</p>
+        </div>
+      </div>
+
+      <div class="auth-copy">
+        <span class="section-kicker">Secure Access</span>
+        <h2>Welcome back to your stress monitoring platform</h2>
+        <p>
+          Sign in to access prediction dashboards, live multimodal analysis,
+          personal stress history, and report tracking across time.
+        </p>
+      </div>
+
+      <div class="auth-feature-list">
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">📷</span>
+          <div>
+            <h3>Face Detection</h3>
+            <p>Image and live webcam-based stress analysis.</p>
+          </div>
+        </div>
+
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">🎙️</span>
+          <div>
+            <h3>Audio Detection</h3>
+            <p>Speech-based prediction using uploaded or live audio.</p>
+          </div>
+        </div>
+
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon">📊</span>
+          <div>
+            <h3>History & Reports</h3>
+            <p>Track prediction results by date, mode, and stress trend.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <span class="section-kicker">User Login</span>
+          <h2>Sign in</h2>
+          <p>Enter your account details to continue to the system dashboard.</p>
+        </div>
+
+        {% if error %}
+        <div class="auth-error">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <form class="auth-form" method="POST" action="/login" id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="username">Username or Email</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Enter your username or email"
+              required
+              value="{{ request.form.get('username', '') if request.method == 'POST' else '' }}"
+            >
+            <small class="field-error" id="usernameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter at least 6 characters"
+                required
+                minlength="6"
+              >
+              <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                👁
+              </button>
+            </div>
+
+            <small class="field-hint">Password must contain at least 6 characters.</small>
+            <small class="field-error" id="passwordError"></small>
+          </div>
+
+          <div class="form-row">
+            <label class="remember-wrap">
+              <input type="checkbox" name="remember">
+              <span>Remember me</span>
+            </label>
+
+            <a href="#" class="text-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit">
+            Login to Dashboard
+          </button>
+        </form>
+
+        <div class="auth-divider">
+          <span>or</span>
+        </div>
+
+        <div class="auth-bottom">
+          <p>Don’t have an account?</p>
+          <a href="/register" class="btn btn-secondary">Create Account</a>
+        </div>
+
+        <div class="auth-note">
+          <p>
+            After login, users can access separate dashboards for face, audio,
+            fusion, and live stress detection, while maintaining a personal history log.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const loginForm = document.getElementById("loginForm");
+  const usernameInput = document.getElementById("username");
+  const passwordInput = document.getElementById("password");
+  const usernameError = document.getElementById("usernameError");
+  const passwordError = document.getElementById("passwordError");
+  const togglePassword = document.getElementById("togglePassword");
+
+  function setFieldError(input, errorEl, message) {
+    input.classList.add("input-error");
+    errorEl.textContent = message;
+  }
+
+  function clearFieldError(input, errorEl) {
+    input.classList.remove("input-error");
+    errorEl.textContent = "";
+  }
+
+  function validateUsername() {
+    const value = usernameInput.value.trim();
+
+    if (!value) {
+      setFieldError(usernameInput, usernameError, "Please enter your username or email.");
+      return false;
+    }
+
+    clearFieldError(usernameInput, usernameError);
+    return true;
+  }
+
+  function validatePassword() {
+    const value = passwordInput.value;
+
+    if (!value) {
+      setFieldError(passwordInput, passwordError, "Please enter your password.");
+      return false;
+    }
+
+    if (value.length < 6) {
+      setFieldError(passwordInput, passwordError, "Password must contain at least 6 characters.");
+      return false;
+    }
+
+    clearFieldError(passwordInput, passwordError);
+    return true;
+  }
+
+  usernameInput.addEventListener("input", validateUsername);
+  passwordInput.addEventListener("input", validatePassword);
+
+  togglePassword.addEventListener("click", () => {
+    const isPassword = passwordInput.type === "password";
+    passwordInput.type = isPassword ? "text" : "password";
+    togglePassword.textContent = isPassword ? "🙈" : "👁";
+    togglePassword.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+  });
+
+  loginForm.addEventListener("submit", (e) => {
+    const usernameOk = validateUsername();
+    const passwordOk = validatePassword();
+
+    if (!usernameOk || !passwordOk) {
+      e.preventDefault();
+    }
+  });
+</script>
+{% endblock %}

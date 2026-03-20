@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block body_class %}audio-dashboard-page compact-dashboard-page{% endblock %}
+
+{% block content %}
+<section class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <a href="/" class="sidebar-brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1 class="brand-name">CalmSense</h1>
+          <p class="brand-tagline">Stress Monitoring System</p>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="/main-dashboard" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span>Overview</span>
+        </a>
+        <a href="/face-dashboard" class="nav-item">
+          <span class="nav-icon">🖼️</span>
+          <span>Face Dashboard</span>
+        </a>
+        <a href="/audio-dashboard" class="nav-item active">
+          <span class="nav-icon">🎙️</span>
+          <span>Audio Dashboard</span>
+        </a>
+        <a href="/fusion-dashboard" class="nav-item">
+          <span class="nav-icon">🔀</span>
+          <span>Fusion Dashboard</span>
+        </a>
+        <a href="/live-dashboard" class="nav-item">
+          <span class="nav-icon">📷</span>
+          <span>Live Dashboard</span>
+        </a>
+        <a href="/reports" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-card">
+      <span class="sidebar-card-label">Module Status</span>
+      <h3>Audio stress detection ready</h3>
+      <p>Upload a clear voice recording and estimate stress as low, medium, or high.</p>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-topbar compact-topbar">
+      <div>
+        <span class="section-kicker">Speech-Based Prediction</span>
+        <h2 class="page-title">Audio Stress Detection Dashboard</h2>
+        <p class="page-subtitle">
+          Upload a WAV speech sample and view the predicted stress level with confidence scores.
+        </p>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="/main-dashboard" class="btn btn-secondary">Back</a>
+        <a href="/reports" class="btn btn-primary">Reports</a>
+      </div>
+    </header>
+
+    <section class="compact-module-hero">
+      <div class="compact-module-hero-copy">
+        <span class="banner-label">Audio Analysis Module</span>
+        <h3>Upload a voice sample for stress prediction</h3>
+        <p>
+          Use a clear WAV speech recording with low background noise for better stress prediction quality.
+        </p>
+
+        <div class="compact-module-tags">
+          <span class="soft-tag">Clear Speech</span>
+          <span class="soft-tag">Low Noise</span>
+          <span class="soft-tag">WAV Format</span>
+          <span class="soft-tag">Natural Voice</span>
+        </div>
+      </div>
+
+      <div class="compact-module-hero-visual">
+        <img
+          src="{{ url_for('static', filename='images/module-audio.png') }}"
+          alt="Audio dashboard preview"
+        >
+      </div>
+    </section>
+
+    <section class="detect-grid compact-detect-grid">
+      <div class="panel-card detect-panel compact-panel">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Upload Area</span>
+            <h3>Audio input</h3>
+          </div>
+        </div>
+
+        <form id="audioUploadForm" class="detect-form compact-form" enctype="multipart/form-data">
+          <label for="audio_file" class="upload-dropzone compact-dropzone" id="audioDropzone">
+            <input
+              type="file"
+              id="audio_file"
+              name="audio"
+              accept=".wav,audio/wav,audio/x-wav"
+              hidden
+            >
+
+            <div class="upload-dropzone-inner compact-dropzone-inner">
+              <div class="upload-icon">🎙️</div>
+              <h4>Choose an audio file</h4>
+              <p>Upload a WAV speech file.</p>
+            </div>
+          </label>
+
+          <div class="file-meta" id="audioFileMeta">
+            <span>No file selected</span>
+          </div>
+
+          <div class="preview-card compact-preview-card">
+            <div class="preview-card-head">
+              <span>Audio Preview</span>
+            </div>
+
+            <div class="audio-preview-box compact-audio-preview-box">
+              <div class="audio-preview-icon">🔊</div>
+              <p class="audio-preview-text" id="audioPreviewText">
+                Uploaded audio details and playback preview will appear here
+              </p>
+              <audio id="audioPreviewPlayer" controls style="display:none;"></audio>
+            </div>
+          </div>
+
+          <div class="detect-actions compact-actions">
+            <button type="submit" class="btn btn-primary">Run Prediction</button>
+            <button type="button" class="btn btn-secondary" id="clearAudioBtn">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel-card result-panel compact-panel">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Prediction Result</span>
+            <h3>Stress output</h3>
+          </div>
+        </div>
+
+        <div class="result-state-card compact-result-card" id="audioResultCard">
+          <div class="result-badge neutral" id="audioResultBadge">Waiting for prediction</div>
+
+          <h4 class="result-title" id="audioPredLabel">No prediction yet</h4>
+          <p class="result-subtext" id="audioPredText">
+            Upload a valid audio file and run prediction.
+          </p>
+
+          <div class="confidence-wrap compact-confidence-wrap">
+            <div class="confidence-top">
+              <span>Prediction Confidence</span>
+              <strong id="audioConfValue">0%</strong>
+            </div>
+            <div class="confidence-bar">
+              <div class="confidence-fill" id="audioConfBar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="probability-list compact-probability-list">
+            <div class="prob-item">
+              <div class="prob-row">
+                <span>Low Stress</span>
+                <strong id="audioProbLow">0%</strong>
+              </div>
+              <div class="prob-bar">
+                <div id="audioProbLowBar" class="prob-fill low" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-row">
+                <span>Medium Stress</span>
+                <strong id="audioProbMed">0%</strong>
+              </div>
+              <div class="prob-bar">
+                <div id="audioProbMedBar" class="prob-fill med" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-row">
+                <span>High Stress</span>
+                <strong id="audioProbHigh">0%</strong>
+              </div>
+              <div class="prob-bar">
+                <div id="audioProbHighBar" class="prob-fill high" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-tips-card compact-tips-card" id="audioTipsCard">
+            <h5>Guidance</h5>
+            <p id="audioTipsText">
+              Result guidance will appear here after prediction.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+{% endblock %}

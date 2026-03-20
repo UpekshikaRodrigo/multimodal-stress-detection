@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+venv/
+.env/
+
+# Models & large files
+models/
+*.pkl
+*.joblib
+*.h5
+*.pth
+
+# Database
+*.db
+
+# Outputs
+outputs/

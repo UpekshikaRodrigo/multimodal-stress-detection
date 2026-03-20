@@ -1,0 +1,4 @@
+Model,Accuracy,Precision,Recall,MacroF1
+Face,0.7733,0.7756,0.7733,0.7742
+Audio,0.9367,0.9372,0.9367,0.9368
+Fusion,0.9400,0.9409,0.9400,0.9401

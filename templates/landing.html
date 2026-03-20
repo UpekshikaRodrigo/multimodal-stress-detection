@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block body_class %}landing-page{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="hero-bg"></div>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-badge">AI</div>
+      <div>
+        <h1 class="brand-name">CalmSense</h1>
+        <p class="brand-tagline">Multimodal Stress Detection and Monitoring System</p>
+      </div>
+    </div>
+
+    <nav class="top-nav">
+      <a href="#features">Features</a>
+      <a href="#modules">Modules</a>
+      <a href="#workflow">Workflow</a>
+      <a href="/login" class="nav-btn ghost">Login</a>
+      <a href="/register" class="nav-btn primary">Get Started</a>
+    </nav>
+  </header>
+
+  <div class="hero-grid">
+    <div class="hero-left">
+      <span class="mini-label">Final Year Project • AI Powered • Real-Time Monitoring</span>
+
+      <h2 class="hero-title">
+        Detect stress through
+        <span class="gradient-text">face, voice, and fusion intelligence</span>
+      </h2>
+
+      <p class="hero-desc">
+        CalmSense is a multimodal stress detection platform that analyzes facial expression,
+        speech signals, and combined inputs to estimate stress levels as low, medium, or high.
+        The system also supports live monitoring, user history, and progress reporting.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/login" class="btn btn-primary">Launch System</a>
+        <a href="#modules" class="btn btn-secondary">Explore Modules</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <h3>5</h3>
+          <p>Prediction Modes</p>
+        </div>
+        <div class="stat-card">
+          <h3>3</h3>
+          <p>Stress Classes</p>
+        </div>
+        <div class="stat-card">
+          <h3>24/7</h3>
+          <p>Monitoring Ready</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-visual-card">
+        <div class="hero-visual-top">
+          <span class="status-dot"></span>
+          <span>System Overview</span>
+        </div>
+
+        <div class="hero-visual-image-wrap">
+          <img
+            src="{{ url_for('static', filename='images/stress.png') }}"
+            alt="Stress detection dashboard preview"
+            class="hero-visual-image"
+          >
+        </div>
+
+        <div class="hero-visual-info">
+          <div class="visual-pill low">Low Stress</div>
+          <div class="visual-pill med">Medium Stress</div>
+          <div class="visual-pill high">High Stress</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section-block">
+  <div class="section-heading">
+    <span class="section-kicker">Core Features</span>
+    <h2>Designed as a complete monitoring system</h2>
+    <p>
+      More than a prediction demo, CalmSense is structured as a usable web platform
+      with multiple input modes, live detection, and user reporting capability.
+    </p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🖼️</div>
+      <h3>Face Image Analysis</h3>
+      <p>Upload a facial image and estimate stress level from expression-based visual features.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎙️</div>
+      <h3>Audio Analysis</h3>
+      <p>Upload a voice sample and detect stress through speech-based acoustic patterns.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🔀</div>
+      <h3>Fusion Prediction</h3>
+      <p>Combine face and audio probabilities for more robust multimodal stress estimation.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📷</div>
+      <h3>Live Detection</h3>
+      <p>Run webcam, microphone, or combined live mode for real-time system interaction.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">👤</div>
+      <h3>User Login & Tracking</h3>
+      <p>Maintain user-based prediction records for personalized history and monitoring.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>History & Reports</h3>
+      <p>Review past predictions, timestamps, stress trends, and monitoring summaries.</p>
+    </div>
+  </div>
+</section>
+
+<section id="modules" class="section-block alt-section">
+  <div class="section-heading">
+    <span class="section-kicker">Prediction Modules</span>
+    <h2>Multiple dashboards for multiple stress detection workflows</h2>
+    <p>
+      Each module is separated as an individual dashboard so the system appears
+      professional, scalable, and suitable for real-world usage.
+    </p>
+  </div>
+
+  <div class="module-grid">
+    <div class="module-card">
+      <img src="{{ url_for('static', filename='images/module-face.png') }}" alt="Face dashboard">
+      <div class="module-content">
+        <h3>Face Dashboard</h3>
+        <p>Upload image-based facial inputs and receive a stress classification result.</p>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <img src="{{ url_for('static', filename='images/module-audio.png') }}" alt="Audio dashboard">
+      <div class="module-content">
+        <h3>Audio Dashboard</h3>
+        <p>Upload WAV audio inputs and analyze voice-based stress cues.</p>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <img src="{{ url_for('static', filename='images/module-fusion.png') }}" alt="Fusion dashboard">
+      <div class="module-content">
+        <h3>Fusion Dashboard</h3>
+        <p>Use both image and audio together for multimodal prediction.</p>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <img src="{{ url_for('static', filename='images/module-live.png') }}" alt="Live dashboard">
+      <div class="module-content">
+        <h3>Live Dashboard</h3>
+        <p>Real-time webcam and microphone-based detection with dynamic updates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workflow" class="section-block">
+  <div class="section-heading">
+    <span class="section-kicker">System Workflow</span>
+    <h2>Simple experience for users, strong architecture behind it</h2>
+  </div>
+
+  <div class="workflow-grid">
+    <div class="workflow-step">
+      <span class="step-no">01</span>
+      <h3>Login</h3>
+      <p>User enters the system through a secure login interface.</p>
+    </div>
+
+    <div class="workflow-step">
+      <span class="step-no">02</span>
+      <h3>Select Module</h3>
+      <p>User chooses face, audio, fusion, or live detection mode.</p>
+    </div>
+
+    <div class="workflow-step">
+      <span class="step-no">03</span>
+      <h3>Run Prediction</h3>
+      <p>The system processes the selected input and predicts stress level.</p>
+    </div>
+
+    <div class="workflow-step">
+      <span class="step-no">04</span>
+      <h3>Store Result</h3>
+      <p>Prediction outcome, mode, date, and time are saved to the database.</p>
+    </div>
+
+    <div class="workflow-step">
+      <span class="step-no">05</span>
+      <h3>View Reports</h3>
+      <p>User reviews historical records, summaries, and progress over time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-card">
+    <div>
+      <span class="section-kicker">Ready to continue?</span>
+      <h2>Enter the platform and explore the full stress monitoring system</h2>
+      <p>
+        Access multimodal prediction dashboards, live analysis, and user report features
+        inside the CalmSense web platform.
+      </p>
+    </div>
+
+    <div class="cta-actions">
+      <a href="/login" class="btn btn-primary">Login</a>
+      <a href="/register" class="btn btn-secondary">Register</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
